@@ -123,12 +123,16 @@
   <button class="close" type="button" aria-label="Fechar infográfico">×</button>
   <div class="modal-content">
     <h2 id="modal-title"></h2>
-    <img id="modal-image" src="" alt="">
-    <details id="modal-description" class="modal-description" hidden>
-      <summary>Descrição textual</summary>
-      <p id="modal-description-text"></p>
-    </details>
-    <a id="download-infographic" class="download-button" href="#" download>Baixar infográfico</a>
+    <div class="modal-layout">
+      <img id="modal-image" src="" alt="">
+      <aside class="modal-side-panel" aria-label="Descrição e download do infográfico">
+        <details id="modal-description" class="modal-description" hidden open>
+          <summary>Definição</summary>
+          <p id="modal-description-text"></p>
+        </details>
+        <a id="download-infographic" class="download-button" href="#" download>Baixar infográfico</a>
+      </aside>
+    </div>
   </div>
 </div>
 <script src="script.js"></script>
