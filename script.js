@@ -99,6 +99,7 @@ function closeModal() {
   hideModal();
 }
 
+// Evento oficial de download no GA4: manter somente este nome para os relatórios.
 downloadLink.addEventListener('click', () => {
   if (typeof window.gtag === 'function') {
     const slugFromRoute = history.state && history.state.helpabntccmnInfografico;
