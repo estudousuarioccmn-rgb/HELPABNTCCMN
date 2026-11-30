@@ -177,8 +177,6 @@ window.addEventListener('popstate', () => {
   trackPageView();
 });
 
-trackPageView();
-
 const routeMatch = window.location.pathname.match(/^\/infografico\/([^/]+)\/?$/);
 if (routeMatch) {
   const slug = decodeURIComponent(routeMatch[1]);
@@ -198,3 +196,7 @@ if (routeMatch) {
     window.history.replaceState({}, '', '/');
   }
 }
+
+
+// Registra a visualização depois de identificar uma rota direta, com o título correto.
+trackPageView();
