@@ -1,6 +1,7 @@
 const modal = document.getElementById('modal');
 const modalImg = document.getElementById('modal-image');
 const modalTitle = document.getElementById('modal-title');
+const downloadLink = document.getElementById('download-infographic');
 const pageTitle = document.title;
 const cards = Array.from(document.querySelectorAll('.card'));
 
@@ -36,6 +37,14 @@ function showModal(card) {
   modalImg.src = card.dataset.image;
   modalImg.alt = title;
   modalTitle.textContent = title;
+
+  // O download aponta para o próprio arquivo do infográfico no portal.
+  const imageUrl = new URL(card.dataset.image, window.location.href);
+  const fileName = decodeURIComponent(imageUrl.pathname.split('/').pop() || 'infografico');
+  downloadLink.href = card.dataset.image;
+  downloadLink.download = fileName;
+  downloadLink.setAttribute('aria-label', 'Baixar infográfico: ' + title);
+
   modal.classList.add('show');
   modal.setAttribute('aria-hidden', 'false');
   document.body.style.overflow = 'hidden';
@@ -85,6 +94,19 @@ function closeModal() {
 
   hideModal();
 }
+
+downloadLink.addEventListener('click', () => {
+  if (typeof window.gtag === 'function') {
+    const card = findCardBySlug(
+      (history.state && history.state.helpabntccmnInfografico) ||
+      infographicSlug(modalTitle.textContent)
+    );
+    window.gtag('event', 'infographic_download', {
+      infographic_title: modalTitle.textContent || 'Infográfico',
+      infographic_slug: card ? getCardSlug(card) : infographicSlug(modalTitle.textContent)
+    });
+  }
+});
 
 cards.forEach(card => {
   card.addEventListener('click', () => openInfographic(card));
