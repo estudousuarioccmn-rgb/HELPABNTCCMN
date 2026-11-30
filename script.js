@@ -101,13 +101,17 @@ function closeModal() {
 
 downloadLink.addEventListener('click', () => {
   if (typeof window.gtag === 'function') {
-    const card = findCardBySlug(
-      (history.state && history.state.helpabntccmnInfografico) ||
-      infographicSlug(modalTitle.textContent)
-    );
-    window.gtag('event', 'infographic_download', {
+    const slugFromRoute = history.state && history.state.helpabntccmnInfografico;
+    const card = (slugFromRoute && findCardBySlug(slugFromRoute)) ||
+      cards.find(item => (item.dataset.title || '') === modalTitle.textContent);
+    const imageUrl = new URL(downloadLink.href, window.location.href);
+    const fileName = decodeURIComponent(imageUrl.pathname.split('/').pop() || 'infografico');
+
+    window.gtag('event', 'download_infografico', {
       infographic_title: modalTitle.textContent || 'Infográfico',
-      infographic_slug: card ? getCardSlug(card) : infographicSlug(modalTitle.textContent)
+      infographic_slug: card ? getCardSlug(card) : infographicSlug(modalTitle.textContent),
+      file_name: fileName,
+      file_url: imageUrl.href
     });
   }
 });
