@@ -1,6 +1,7 @@
 const modal = document.getElementById('modal');
 const modalImg = document.getElementById('modal-image');
 const modalTitle = document.getElementById('modal-title');
+const modalDescription = document.getElementById('modal-description');
 const downloadLink = document.getElementById('download-infographic');
 const pageTitle = document.title;
 const cards = Array.from(document.querySelectorAll('.card'));
@@ -37,6 +38,9 @@ function showModal(card) {
   modalImg.src = card.dataset.image;
   modalImg.alt = title;
   modalTitle.textContent = title;
+  const cardDescription = card.querySelector('.card-body p');
+  modalDescription.textContent = cardDescription ? cardDescription.textContent.trim() : '';
+  modalDescription.hidden = !modalDescription.textContent;
 
   // O download aponta para o próprio arquivo do infográfico no portal.
   const imageUrl = new URL(card.dataset.image, window.location.href);
