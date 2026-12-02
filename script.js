@@ -14,10 +14,10 @@ const clearSearchButton = document.getElementById('clear-card-search');
 const searchEmpty = document.getElementById('search-empty');
 
 function normalizeSearchText(value) {
-  return (value || '').normalize('NFD').replace(/[\\u0300-\\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+  return (value || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
 }
 const searchAliases = {
-  capa:['folha de rosto','identificacao do trabalho'], pagina:['paginacao','numero da pagina','numeracao'],
+  capa:['folha de rosto','identificacao do trabalho'], numero:['paginacao','numero da pagina','numeracao'], pagina:['paginacao','numero da pagina','numeracao'],
   paginas:['paginacao','numero da pagina','numeracao'], numerar:['paginacao','numero da pagina','numeracao'],
   margem:['formato e margens','formatacao'], espacamento:['formato e margens','entrelinhas'], fonte:['formato e margens','tipo de letra'],
   sumario:['indice','secoes','subsecoes'], indice:['sumario'], citacao:['citacoes','citar','autor data'], citar:['citacoes','citacao'],
@@ -31,10 +31,10 @@ const searchAliases = {
   estrutura:['estrutura do trabalho academico','elementos pre textuais','elementos pos textuais'],
   folha:['folha de rosto','folha adicional','folha de aprovacao'], anexo:['apendices e anexos'], apendice:['apendices e anexos']
 };
-const ignoredSearchWords = new Set(['a','o','as','os','de','da','do','das','dos','em','no','na','nos','nas','para','por','com','um','uma','que','como','onde','qual','quais','me','se','faz','fazer','sobre','e']);
+const ignoredSearchWords = new Set(['a','o','as','os','de','da','do','das','dos','em','no','na','nos','nas','para','por','com','um','uma','que','como','onde','qual','quais','me','se','faz','fazer','sobre','e','fica','ficam','coloco','colocar','aparece','devo','numero']);
 function filterInfographicCards() {
   const query = normalizeSearchText(searchInput.value);
-  const terms = query.split(/\\s+/).filter(term => term && !ignoredSearchWords.has(term));
+  const terms = query.split(/\s+/).filter(term => term && !ignoredSearchWords.has(term));
   let visibleCount = 0;
   cards.forEach(card => {
     const corpus = normalizeSearchText([card.dataset.title,card.dataset.accessibleDescription,card.textContent,card.querySelector('.thumb img')?.alt].join(' '));
