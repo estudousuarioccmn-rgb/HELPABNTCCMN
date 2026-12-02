@@ -8,9 +8,9 @@ button:focus-visible,a:focus-visible{outline-color:#fff;box-shadow:0 0 0 5px #17
 .top{position:sticky;top:0;z-index:20;background:rgba(3,108,130,.96);box-shadow:0 3px 18px rgba(0,0,0,.12)}
 .nav{max-width:1180px;width:92%;margin:auto;min-height:72px;display:flex;align-items:center;justify-content:space-between}.logo{font:800 1.35rem Montserrat,sans-serif;color:#fff;text-decoration:none;letter-spacing:.03em;white-space:nowrap}.logo span{color:var(--lima)}
 .links{display:flex;gap:28px}.links a{color:#fff;text-decoration:none;font-weight:600;white-space:nowrap}.links a:hover{color:#fff;text-decoration:underline;text-underline-offset:5px}
-.hero{max-width:1180px;width:92%;margin:auto;padding:90px 0 20px;display:grid;grid-template-columns:1fr .62fr;gap:55px;align-items:center}.eyebrow{font:800 .78rem Montserrat,sans-serif;letter-spacing:.14em;color:var(--azul);margin:0 0 9px}
+.hero{max-width:1180px;width:92%;margin:auto;padding:35px 0 20px;display:grid;grid-template-columns:1fr .62fr;gap:55px;align-items:center}.eyebrow{font:800 .78rem Montserrat,sans-serif;letter-spacing:.14em;color:var(--azul);margin:0 0 9px}
 .hero h1{font:800 clamp(3rem,5vw,5rem) Montserrat,sans-serif;line-height:.9;margin:0;color:#24167d;overflow-wrap:normal;word-break:normal;white-space:nowrap}.hero h1 span{color:var(--azul);white-space:nowrap}.hero h2{font:700 clamp(1.35rem,3vw,2.2rem) Montserrat,sans-serif;color:var(--azul);margin:22px 0 12px;overflow-wrap:anywhere}.hero p{font-size:1.1rem;max-width:680px}
-.button,.open{border:0;background:var(--rosa);color:white;border-radius:12px;padding:13px 19px;font:700 .9rem Montserrat,sans-serif;text-decoration:none;display:inline-block;cursor:pointer}.hero-image{background:white;padding:12px;border-radius:24px;box-shadow:0 15px 40px rgba(3,108,130,.15);width:100%;overflow:hidden}.hero-image img{width:100%;max-width:100%;height:auto;display:block;border-radius:15px}
+.button,.open{border:0;background:var(--roxo);color:white;border-radius:12px;padding:13px 19px;font:700 .9rem Montserrat,sans-serif;text-decoration:none;display:inline-block;cursor:pointer}.hero-image{background:white;padding:12px;border-radius:24px;box-shadow:0 15px 40px rgba(3,108,130,.15);width:100%;overflow:hidden}.hero-image img{width:100%;max-width:100%;height:auto;display:block;border-radius:15px}
 .section{max-width:1180px;width:92%;margin:auto;padding:20px 0}.section h2,.about h2{font:800 clamp(2rem,4vw,3.2rem) Montserrat,sans-serif;color:#28187e;margin:0 0 10px;overflow-wrap:anywhere}.intro{margin-top:0}.gallery{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;margin-top:35px}
 .card{background:white;border-radius:18px;overflow:hidden;box-shadow:0 9px 28px rgba(3,108,130,.11);border-top:5px solid var(--turq);transition:.2s}.card:nth-child(2n){border-top-color:var(--lima)}.card:nth-child(3n){border-top-color:var(--rosa)}.card:nth-child(4n){border-top-color:var(--roxo)}.card:hover{transform:translateY(-4px);box-shadow:0 14px 34px rgba(3,108,130,.18)}.thumb{background:#eef7f8;height:360px;aspect-ratio:auto;overflow:hidden;display:flex;align-items:center;justify-content:center}.thumb img{width:100%;height:100%;object-fit:fill;object-position:center;background:#eef7f8;display:block}.card-body{padding:18px}.card h3{font:700 1.05rem Montserrat,sans-serif;color:var(--azul);margin:0 0 8px}.card p{font-size:.92rem;margin:0 0 15px}.open{background:var(--azul);font-size:.78rem;padding:10px 13px}
 .about{background:white;border-top:1px solid #e0edef}.narrow{max-width:900px}.notice{background:#fff9c7;border-left:6px solid var(--lima);padding:16px 18px;border-radius:10px}
@@ -49,3 +49,23 @@ button:focus-visible,a:focus-visible{outline-color:#fff;box-shadow:0 0 0 5px #17
  .modal-side-panel{width:min(96vw,560px);max-width:96vw;padding-top:0;gap:10px}
  .modal-side-panel .download-button{align-self:stretch}
 }
+
+
+/* Pesquisa de infográficos — prévia */
+.section-heading-row{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin-bottom:10px}
+.section-heading-row h2{margin:0!important}
+.heading-infographics{color:#6a1b9a}
+.search-toggle{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:999px;background:#2e7d32;color:#fff;padding:10px 17px;width:260px;max-width:100%;font:700 .88rem Montserrat,sans-serif;cursor:pointer;box-shadow:0 4px 12px rgba(46,125,50,.2);transition:background .2s,transform .2s}
+.search-toggle:hover{background:#1b5e20;transform:translateY(-1px)}
+.search-toggle span{font:700 1.25rem Arial,sans-serif;line-height:1}
+.card-search-panel{max-width:680px;margin:16px 0 8px;padding:18px 20px;background:#fff;border:1px solid #dce8eb;border-left:5px solid #c62828;border-radius:14px;box-shadow:0 7px 22px rgba(3,108,130,.08)}
+.card-search-panel[hidden],.search-empty[hidden]{display:none}
+.card-search-panel label{display:block;margin-bottom:8px;color:var(--texto);font:700 .92rem Montserrat,sans-serif}
+.card-search-control{display:flex;gap:8px}
+.card-search-control input{flex:1;min-width:0;border:1px solid #9bb7bf;border-radius:9px;padding:12px 14px;font:400 .95rem "Open Sans",Arial,sans-serif;color:var(--texto);background:#fff}
+.card-search-control input:focus{outline:3px solid rgba(3,108,130,.2);border-color:var(--azul)}
+.card-search-control button{border:1px solid var(--azul);border-radius:9px;padding:0 14px;background:#fff;color:var(--azul);font:700 .82rem Montserrat,sans-serif;cursor:pointer}
+.search-help{margin:8px 0 0;color:#52676d;font-size:.82rem}
+.search-empty{margin:22px 0;padding:18px;background:#fff;border-radius:12px;color:#52676d}
+.card[hidden]{display:none}
+@media(max-width:600px){.section-heading-row{gap:12px}.section-heading-row h2{font-size:clamp(1.7rem,7vw,2.4rem)}.search-toggle{padding:9px 14px}.card-search-panel{padding:15px}.card-search-control{flex-direction:column}.card-search-control button{padding:10px}}

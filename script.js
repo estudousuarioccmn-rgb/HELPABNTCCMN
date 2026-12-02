@@ -7,6 +7,45 @@ const downloadLink = document.getElementById('download-infographic');
 const pageTitle = document.title;
 let lastFocusedElement = null;
 const cards = Array.from(document.querySelectorAll('.card'));
+const searchToggle = document.getElementById('search-toggle');
+const searchPanel = document.getElementById('card-search-panel');
+const searchInput = document.getElementById('card-search-input');
+const clearSearchButton = document.getElementById('clear-card-search');
+const searchEmpty = document.getElementById('search-empty');
+
+function normalizeSearchText(value) {
+  return (value || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+}
+const searchAliases = {
+  capa:['folha de rosto','identificacao do trabalho'], numero:['paginacao','numero da pagina','numeracao'], pagina:['paginacao','numero da pagina','numeracao'],
+  paginas:['paginacao','numero da pagina','numeracao'], numerar:['paginacao','numero da pagina','numeracao'],
+  margem:['formato e margens','formatacao'], espacamento:['formato e margens','entrelinhas'], fonte:['formato e margens','tipo de letra'],
+  sumario:['indice','secoes','subsecoes'], indice:['sumario'], citacao:['citacoes','citar','autor data'], citar:['citacoes','citacao'],
+  referencia:['referencias bibliograficas','bibliografia'], bibliografia:['referencias bibliograficas'],
+  tabela:['tabelas quadros e figuras','ilustracoes'], quadro:['tabelas quadros e figuras','ilustracoes'],
+  figura:['tabelas quadros e figuras','ilustracoes'], imagem:['ilustracoes','figuras'], grafico:['ilustracoes','figuras'],
+  sigla:['siglas','abreviaturas'], abreviatura:['siglas','abreviaturas'], equacao:['equacoes e formulas','formula'],
+  formula:['equacoes e formulas'], ficha:['ficha catalografica','folha adicional'], catalografica:['ficha catalografica'],
+  aprovacao:['folha de aprovacao'], resumo:['resumo em lingua vernacula','abstract'], palavra:['palavras chave'],
+  chave:['palavras chave'], trabalho:['estrutura do trabalho academico','elementos pre textuais','elementos textuais'],
+  estrutura:['estrutura do trabalho academico','elementos pre textuais','elementos pos textuais'],
+  folha:['folha de rosto','folha adicional','folha de aprovacao'], anexo:['apendices e anexos'], apendice:['apendices e anexos']
+};
+const ignoredSearchWords = new Set(['a','o','as','os','de','da','do','das','dos','em','no','na','nos','nas','para','por','com','um','uma','que','como','onde','qual','quais','me','se','faz','fazer','sobre','e','fica','ficam','coloco','colocar','aparece','devo','numero']);
+function filterInfographicCards() {
+  const query = normalizeSearchText(searchInput.value);
+  const terms = query.split(/\s+/).filter(term => term && !ignoredSearchWords.has(term));
+  let visibleCount = 0;
+  cards.forEach(card => {
+    const corpus = normalizeSearchText([card.dataset.title,card.dataset.accessibleDescription,card.textContent,card.querySelector('.thumb img')?.alt].join(' '));
+    const matches = terms.every(term => corpus.includes(term) || (searchAliases[term] || []).some(alias => corpus.includes(normalizeSearchText(alias))));
+    card.hidden = !matches;
+    if (matches) visibleCount++;
+  });
+  searchEmpty.hidden = !query || visibleCount > 0;
+  document.querySelector('.gallery').setAttribute('aria-label',query ? visibleCount+' infográficos encontrados' : 'Todos os infográficos');
+}
+
 
 function trackEvent(name, parameters = {}) {
   if (typeof window.gtag === 'function') {
@@ -137,6 +176,22 @@ function closeModal() {
 cards.forEach(card => {
   card.addEventListener('click', () => openInfographic(card));
 });
+
+if (searchToggle && searchPanel && searchInput) {
+  searchToggle.addEventListener('click', () => {
+    const willOpen = searchPanel.hidden;
+    searchPanel.hidden = !willOpen;
+    searchToggle.setAttribute('aria-expanded', String(willOpen));
+    if (willOpen) searchInput.focus();
+  });
+  searchInput.addEventListener('input', filterInfographicCards);
+  clearSearchButton?.addEventListener('click', () => {
+    searchInput.value = '';
+    filterInfographicCards();
+    searchInput.focus();
+  });
+}
+
 
 downloadLink.addEventListener('click', () => {
   const currentSlug = history.state && history.state.helpabntccmnInfografico;
