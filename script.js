@@ -75,7 +75,18 @@ function showModal(card) {
   configureDownload(card, title);
   const accessibleDescription = card.dataset.accessibleDescription || '';
   modalDescription.hidden = !accessibleDescription;
-  modalDescriptionText.textContent = accessibleDescription;
+  modalDescriptionText.replaceChildren();
+  const observationLabel = 'Observação:';
+  const observationIndex = accessibleDescription.indexOf(observationLabel);
+  if (observationIndex >= 0) {
+    modalDescriptionText.append(document.createTextNode(accessibleDescription.slice(0, observationIndex)));
+    const strong = document.createElement('strong');
+    strong.textContent = observationLabel;
+    modalDescriptionText.append(strong);
+    modalDescriptionText.append(document.createTextNode(accessibleDescription.slice(observationIndex + observationLabel.length)));
+  } else {
+    modalDescriptionText.textContent = accessibleDescription;
+  }
   modal.classList.add('show');
   modal.setAttribute('aria-hidden', 'false');
   document.body.style.overflow = 'hidden';
