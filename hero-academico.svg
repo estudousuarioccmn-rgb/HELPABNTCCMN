@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 500" role="img" aria-labelledby="t d">
+<title id="t">Ambiente de estudo acadêmico</title><desc id="d">Livros, caderno aberto, canetas, computador e óculos sobre uma mesa clara, em tons de azul e roxo.</desc>
+<defs>
+ <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#eef5f7"/><stop offset=".55" stop-color="#fff"/><stop offset="1" stop-color="#e9edf9"/></linearGradient>
+ <linearGradient id="teal" x2="1" y2="1"><stop stop-color="#087b91"/><stop offset="1" stop-color="#034d68"/></linearGradient>
+ <linearGradient id="purple" x2="1" y2="1"><stop stop-color="#9b6be0"/><stop offset="1" stop-color="#5630a8"/></linearGradient>
+ <linearGradient id="screen" x2="1" y2="1"><stop stop-color="#1a7890"/><stop offset="1" stop-color="#4934a0"/></linearGradient>
+ <filter id="shadow" x="-20%" y="-20%" width="140%" height="150%"><feGaussianBlur stdDeviation="12"/></filter>
+</defs>
+<rect width="1600" height="500" fill="url(#bg)"/>
+<circle cx="1400" cy="60" r="260" fill="#dceef2" opacity=".55"/><path d="M0 390 Q330 330 620 390 T1200 375 T1600 360 V500 H0Z" fill="#e8edf0"/>
+<ellipse cx="760" cy="438" rx="650" ry="28" fill="#536879" opacity=".16" filter="url(#shadow)"/>
+<!-- livros empilhados -->
+<g transform="translate(90 230)">
+ <rect x="0" y="112" width="390" height="88" rx="12" fill="url(#purple)"/><rect x="18" y="122" width="352" height="8" rx="4" fill="#d9c7f5" opacity=".8"/>
+ <rect x="-22" y="20" width="420" height="92" rx="12" fill="url(#teal)"/><rect x="0" y="31" width="376" height="8" rx="4" fill="#a6dce3" opacity=".8"/>
+ <path d="M10 20v180" stroke="#d5e4e8" stroke-width="7" opacity=".65"/>
+</g>
+<!-- porta lápis -->
+<g transform="translate(520 80)"><path d="M10 70h125l-12 160q-50 25-101 0Z" fill="#f7f8fa" stroke="#d4dce5" stroke-width="5"/>
+ <path d="M28 80L8 0" stroke="#293d5b" stroke-width="13" stroke-linecap="round"/><path d="M58 78L72 -12" stroke="#087b91" stroke-width="13" stroke-linecap="round"/><path d="M90 80L116 0" stroke="#7650c9" stroke-width="13" stroke-linecap="round"/><path d="M112 80L150 15" stroke="#b1a3d8" stroke-width="12" stroke-linecap="round"/></g>
+<!-- laptop -->
+<g transform="translate(1160 55)"><rect x="0" y="0" width="360" height="245" rx="20" fill="#b7c4d0"/><rect x="14" y="14" width="332" height="215" rx="10" fill="url(#screen)"/><path d="M14 170 Q130 80 230 165 T346 140 V229 H14Z" fill="#16a0b2" opacity=".7"/><path d="M0 246h390l-35 32h-325Z" fill="#a9b7c3"/></g>
+<!-- caderno aberto -->
+<g transform="translate(490 295)">
+ <path d="M0 30 Q170 -15 330 25 L330 160 Q170 125 0 170Z" fill="#fff" stroke="#c9d4df" stroke-width="5"/>
+ <path d="M330 25 Q495 -15 665 30 L665 170 Q495 125 330 160Z" fill="#fbfcff" stroke="#c9d4df" stroke-width="5"/>
+ <path d="M330 25v135" stroke="#aebdca" stroke-width="5"/>
+ <g stroke="#cbd6e0" stroke-width="3"><path d="M35 60h250M35 83h250M35 106h250M35 129h250M370 60h250M370 83h250M370 106h250M370 129h250"/></g>
+ <path d="M410 4l250 48" stroke="#233e59" stroke-width="12" stroke-linecap="round"/><path d="M410 4l-20 -5" stroke="#d6a56b" stroke-width="12" stroke-linecap="round"/>
+</g>
+<!-- óculos -->
+<g transform="translate(1070 350)" fill="none" stroke="#173b55" stroke-width="13"><rect x="0" y="0" width="145" height="90" rx="34"/><rect x="170" y="0" width="145" height="90" rx="34"/><path d="M145 32q12 -15 25 0M0 25l-35 -12M315 25l35 -12"/></g>
+<!-- detalhes decorativos -->
+<path d="M0 0h420q-120 100-220 70T0 150Z" fill="#0d8195" opacity=".10"/>
+<path d="M1600 0h-300q150 120 300 175Z" fill="#7650c9" opacity=".16"/>
+</svg>
