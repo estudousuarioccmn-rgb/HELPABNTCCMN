@@ -55,8 +55,8 @@ button:focus-visible,a:focus-visible{outline-color:#fff;box-shadow:0 0 0 5px #17
 .section-heading-row{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin-bottom:10px}
 .section-heading-row h2{margin:0!important}
 .heading-infographics{color:#6a1b9a}
-.search-toggle{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:999px;background:#2e7d32;color:#fff;padding:10px 17px;width:260px;max-width:100%;font:700 .88rem Montserrat,sans-serif;cursor:pointer;box-shadow:0 4px 12px rgba(46,125,50,.2);transition:background .2s,transform .2s}
-.search-toggle:hover{background:#1b5e20;transform:translateY(-1px)}
+.search-toggle{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:999px;background:#036c82;color:#fff;padding:10px 17px;width:260px;max-width:100%;font:700 .88rem Montserrat,sans-serif;cursor:pointer;box-shadow:0 4px 12px rgba(3,108,130,.2);transition:background .2s,transform .2s}
+.search-toggle:hover{background:#024e5e;transform:translateY(-1px)}
 .search-toggle span{font:700 1.25rem Arial,sans-serif;line-height:1}
 /* Botão principal com a mesma dimensão e cor da pesquisa */
 .hero .button{display:inline-flex;align-items:center;justify-content:center;width:260px;max-width:100%;padding:10px 17px;border-radius:999px;background:#2e7d32;color:#fff;text-align:center;font:700 .88rem Montserrat,sans-serif;box-shadow:0 4px 12px rgba(46,125,50,.2);transition:background .2s,transform .2s}
