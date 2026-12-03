@@ -94,5 +94,6 @@ button:focus-visible,a:focus-visible{outline-color:#fff;box-shadow:0 0 0 5px #17
 /* Sobre: mesma largura do conteúdo principal; preserva a identidade visual dos títulos */
 .about .narrow{max-width:none;width:100%;color:#000;}
 .about .narrow h2{color:#28187e;}
-.about .narrow h3{color:var(--azul);}
+.about .narrow h3{color:var(--azul);font-family:Montserrat,sans-serif;font-weight:800;}
+.about .narrow .about-brand{color:var(--azul);font-weight:800;}
 .about .narrow p{color:#000;}
