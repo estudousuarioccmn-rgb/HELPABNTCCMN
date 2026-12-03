@@ -52,10 +52,10 @@ button:focus-visible,a:focus-visible{outline-color:#fff;box-shadow:0 0 0 5px #17
 
 
 /* Pesquisa de infográficos — prévia */
-.section-heading-row{display:grid;grid-template-columns:minmax(0,1fr) 340px;align-items:center;column-gap:24px;row-gap:12px;margin-bottom:10px}.section-heading-row .search-toggle{justify-self:end;grid-column:2;grid-row:1}
+.section-heading-row{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:nowrap;margin-bottom:10px}.section-title-brand{display:flex;align-items:center;gap:10px;min-width:0;flex:1 1 auto}.section-heading-row h2{font-size:clamp(1.65rem,2.5vw,2.35rem)!important;white-space:nowrap;letter-spacing:-.035em}
 .section-heading-row h2{margin:0!important}
 .heading-infographics{color:#6a1b9a}
-.search-toggle{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:999px;background:#036c82;color:#fff;padding:10px 17px;width:340px;max-width:100%;margin-left:0;font:700 .88rem Montserrat,sans-serif;cursor:pointer;box-shadow:0 4px 12px rgba(3,108,130,.2);transition:background .2s,transform .2s}
+.search-toggle{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:999px;background:#036c82;color:#fff;padding:10px 17px;width:230px;min-width:190px;max-width:32%;margin-left:0;flex:0 0 230px;font:700 .88rem Montserrat,sans-serif;cursor:pointer;box-shadow:0 4px 12px rgba(3,108,130,.2);transition:background .2s,transform .2s}
 .search-toggle:hover{background:#024e5e;transform:translateY(-1px)}
 .search-toggle span{font:700 1.25rem Arial,sans-serif;line-height:1}
 /* Botão principal com a mesma dimensão e cor da pesquisa */
@@ -71,7 +71,7 @@ button:focus-visible,a:focus-visible{outline-color:#fff;box-shadow:0 0 0 5px #17
 .search-help{margin:8px 0 0;color:#52676d;font-size:.82rem}
 .search-empty{margin:22px 0;padding:18px;background:#fff;border-radius:12px;color:#52676d}
 .card[hidden]{display:none}
-@media(max-width:760px){.section-heading-row{grid-template-columns:minmax(0,1fr);gap:12px}.section-heading-row .search-toggle{grid-column:1;grid-row:auto;justify-self:end}}@media(max-width:600px){.section-heading-row h2{font-size:clamp(1.7rem,7vw,2.4rem)}.search-toggle{padding:9px 14px}.card-search-panel{padding:15px}.card-search-control{flex-direction:column}.card-search-control button{padding:10px}}
+@media(max-width:760px){.section-heading-row{gap:10px}.section-title-brand{gap:7px}.section-heading-row h2{font-size:clamp(1.15rem,3.2vw,1.65rem)!important}.search-toggle{width:170px;min-width:145px;flex-basis:170px;padding:9px 10px;font-size:.78rem}.library-logo img{height:32px;max-width:36px}}@media(max-width:520px){.section-heading-row{flex-wrap:wrap}.section-heading-row .search-toggle{margin-left:auto}}@media(max-width:600px){.section-heading-row h2{font-size:clamp(1.7rem,7vw,2.4rem)}.search-toggle{padding:9px 14px}.card-search-panel{padding:15px}.card-search-control{flex-direction:column}.card-search-control button{padding:10px}}
 
 /* Faixa visual de abertura do portal */
 .hero.hero-banner{display:block;width:100%;max-width:none;margin:0;padding:0;}
