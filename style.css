@@ -99,3 +99,6 @@ button:focus-visible,a:focus-visible{outline-color:#fff;box-shadow:0 0 0 5px #17
 .about .narrow h3{color:var(--azul);font-family:Montserrat,sans-serif;font-weight:800;}
 .about .narrow .about-brand{color:var(--azul);font-weight:800;}
 .about .narrow p{color:#000;}
+
+/* Logo institucional na barra superior */
+.nav-library-logo{display:flex;align-items:center;justify-content:center;margin-left:18px;padding:2px 5px;background:#fff;border-radius:7px;flex:0 0 auto}.nav-library-logo img{display:block;height:40px;width:auto;max-width:52px;object-fit:contain}@media(max-width:760px){.nav-library-logo{margin:0;padding:2px 4px}.nav-library-logo img{height:34px;max-width:46px}}
