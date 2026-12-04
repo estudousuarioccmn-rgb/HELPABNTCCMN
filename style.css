@@ -143,3 +143,18 @@ button:focus-visible,a:focus-visible{outline-color:#fff;box-shadow:0 0 0 5px #17
  .zoom-controls{gap:6px}
  .zoom-controls .zoom-help{font-size:.7rem}
 }
+
+
+/* No celular: mantém a rolagem da descrição e restaura a imagem ao comportamento anterior, sem zoom. */
+@media(max-width:760px){
+ .modal-image-panel{order:2;width:100%;max-width:100%;min-width:0}
+ .modal-side-panel{order:1;width:min(96vw,560px);max-width:96vw;padding-top:0;gap:8px}
+ .modal-side-panel .modal-description{max-height:24vh;overflow-y:auto;padding:10px 12px}
+ .modal-side-panel .modal-description p{font-size:.76rem;line-height:1.4}
+ .modal-image-panel .zoom-controls{display:none}
+ .modal-image-panel .zoom-stage{width:100%;height:auto;max-height:none;min-height:0;overflow:visible;background:transparent}
+ .modal-image-panel .zoom-stage #modal-image{display:block;width:auto!important;height:auto!important;max-width:98vw!important;max-height:90vh!important;object-fit:contain;cursor:default;box-shadow:0 10px 40px #000}
+ .modal{overflow-x:hidden;overflow-y:auto;-webkit-overflow-scrolling:touch}
+ .modal-content{height:auto;max-height:none;overflow:visible;padding-bottom:24px}
+ .modal-side-panel .download-button{align-self:stretch}
+}
