@@ -157,7 +157,17 @@
   <div class="modal-content">
     <h2 id="modal-title"></h2>
     <div class="modal-layout">
-      <img id="modal-image" src="" alt="">
+      <div class="modal-image-panel">
+        <div class="zoom-controls" role="group" aria-label="Controles de ampliação da imagem">
+          <button id="zoom-out" type="button" aria-label="Diminuir zoom" title="Diminuir zoom">−</button>
+          <button id="zoom-reset" type="button" aria-label="Restaurar tamanho original">100%</button>
+          <button id="zoom-in" type="button" aria-label="Aumentar zoom" title="Aumentar zoom">+</button>
+          <span class="zoom-help">Clique na imagem para ampliar. Use a rolagem para percorrer os detalhes.</span>
+        </div>
+        <div class="zoom-stage" id="zoom-stage">
+          <img id="modal-image" src="" alt="">
+        </div>
+      </div>
       <aside class="modal-side-panel" aria-label="Descrição e download do infográfico">
         <details id="modal-description" class="modal-description" hidden open>
           <summary>Definição</summary>
