@@ -1,5 +1,46 @@
 const modal = document.getElementById('modal');
 const modalImg = document.getElementById('modal-image');
+const zoomStage = document.getElementById('zoom-stage');
+const zoomInButton = document.getElementById('zoom-in');
+const zoomOutButton = document.getElementById('zoom-out');
+const zoomResetButton = document.getElementById('zoom-reset');
+let currentZoom = 1;
+let fittedImageWidth = 0;
+const MIN_ZOOM = 1;
+const MAX_ZOOM = 4;
+const ZOOM_STEP = 0.5;
+
+function fitModalImage() {
+  if (!modalImg.naturalWidth || !modalImg.naturalHeight || !zoomStage) return;
+  const availableWidth = Math.max(200, zoomStage.clientWidth - 12);
+  const availableHeight = Math.max(200, zoomStage.clientHeight - 12);
+  const fitScale = Math.min(1, availableWidth / modalImg.naturalWidth, availableHeight / modalImg.naturalHeight);
+  fittedImageWidth = Math.max(1, modalImg.naturalWidth * fitScale);
+  currentZoom = 1;
+  applyZoom();
+}
+
+function applyZoom() {
+  if (!fittedImageWidth) return;
+  modalImg.style.width = (fittedImageWidth * currentZoom) + 'px';
+  modalImg.style.maxWidth = 'none';
+  modalImg.style.maxHeight = 'none';
+  modalImg.style.height = 'auto';
+  modalImg.classList.toggle('is-zoomed', currentZoom > 1);
+  zoomResetButton.textContent = Math.round(currentZoom * 100) + '%';
+  zoomOutButton.disabled = currentZoom <= MIN_ZOOM;
+  zoomInButton.disabled = currentZoom >= MAX_ZOOM;
+}
+
+function changeZoom(amount) {
+  currentZoom = Math.min(MAX_ZOOM, Math.max(MIN_ZOOM, currentZoom + amount));
+  applyZoom();
+}
+
+function resetZoom() {
+  currentZoom = 1;
+  applyZoom();
+}
 const modalTitle = document.getElementById('modal-title');
 const modalDescription = document.getElementById('modal-description');
 const modalDescriptionText = document.getElementById('modal-description-text');
@@ -110,6 +151,12 @@ function showModal(card) {
   const title = card.dataset.title || 'Infográfico';
   modalImg.src = card.dataset.image;
   modalImg.alt = card.querySelector('.thumb img')?.alt || title;
+  modalImg.style.width = '';
+  fittedImageWidth = 0;
+  currentZoom = 1;
+  zoomStage.scrollTop = 0;
+  zoomStage.scrollLeft = 0;
+  zoomResetButton.textContent = '100%';
   modalTitle.textContent = title;
   configureDownload(card, title);
   const accessibleDescription = card.dataset.accessibleDescription || '';
@@ -127,6 +174,7 @@ function showModal(card) {
     modalDescriptionText.textContent = accessibleDescription;
   }
   modal.classList.add('show');
+  if (modalImg.complete) fitModalImage();
   modal.setAttribute('aria-hidden', 'false');
   document.body.style.overflow = 'hidden';
   document.title = title + ' | HELPABNTCCMN';
@@ -203,6 +251,18 @@ downloadLink.addEventListener('click', () => {
   });
 });
 
+modalImg.addEventListener('load', fitModalImage);
+zoomInButton.addEventListener('click', () => changeZoom(ZOOM_STEP));
+zoomOutButton.addEventListener('click', () => changeZoom(-ZOOM_STEP));
+zoomResetButton.addEventListener('click', resetZoom);
+modalImg.addEventListener('click', () => {
+  currentZoom = currentZoom > 1 ? 1 : 2;
+  applyZoom();
+});
+window.addEventListener('resize', () => {
+  if (modal.classList.contains('show')) fitModalImage();
+});
+
 document.querySelector('.close').addEventListener('click', closeModal);
 modal.addEventListener('click', event => {
   if (event.target === modal) closeModal();
@@ -216,7 +276,7 @@ document.addEventListener('keydown', event => {
     return;
   }
   if (event.key === 'Tab') {
-    const focusable = [modal.querySelector('.close'), downloadLink];
+    const focusable = [modal.querySelector('.close'), zoomOutButton, zoomResetButton, zoomInButton, downloadLink];
     const first = focusable[0];
     const last = focusable[1];
     if (event.shiftKey && document.activeElement === first) {
