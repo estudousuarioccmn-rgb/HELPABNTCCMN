@@ -13,8 +13,12 @@ const ZOOM_STEP = 0.5;
 function fitModalImage() {
   if (!modalImg.naturalWidth || !modalImg.naturalHeight || !zoomStage) return;
   const availableWidth = Math.max(200, zoomStage.clientWidth - 12);
+  const isMobile = window.matchMedia('(max-width: 760px)').matches;
   const availableHeight = Math.max(200, zoomStage.clientHeight - 12);
-  const fitScale = Math.min(1, availableWidth / modalImg.naturalWidth, availableHeight / modalImg.naturalHeight);
+  // No celular, ajusta pela largura e preserva a altura integral do infográfico para rolagem vertical.
+  const fitScale = isMobile
+    ? Math.min(1, availableWidth / modalImg.naturalWidth)
+    : Math.min(1, availableWidth / modalImg.naturalWidth, availableHeight / modalImg.naturalHeight);
   fittedImageWidth = Math.max(1, modalImg.naturalWidth * fitScale);
   currentZoom = 1;
   applyZoom();
