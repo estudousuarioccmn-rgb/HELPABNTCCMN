@@ -79,18 +79,21 @@
   <section id="sobre" class="about section">
     <div class="narrow">
       <p class="eyebrow">CONHEÇA O PORTAL</p>
-      <h2><span class="about-heading-blue">Sobre o</span> <strong class="about-brand">HELPABNTCCMN</strong></h2>
-      <p>O HELPABNTCCMN é um serviço digital de autoatendimento da Biblioteca Central do CCMN/UFRJ, criado para facilitar o acesso a orientações sobre a elaboração e a normalização de trabalhos acadêmicos.</p>
-      <div style="display:flex;justify-content:center;margin:1rem 0 1.25rem;">
-        <audio id="helpabnt-audio" preload="none">
-          <source src="audio_explicativo_HELPABNTCCMN.mp3" type="audio/mpeg">
-          Seu navegador não oferece suporte à reprodução de áudio.
-        </audio>
-        <button id="helpabnt-audio-toggle" type="button" aria-label="Ouvir apresentação do HELPABNTCCMN" aria-pressed="false" style="display:inline-flex;align-items:center;gap:.6rem;padding:.7rem 1rem;border:0;border-radius:999px;background:#d9c7f5;color:#4934a0;font:inherit;font-weight:600;cursor:pointer;">
-          <svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 14v-3a9 9 0 0 1 18 0v3"/><rect x="2" y="13" width="5" height="8" rx="2"/><rect x="17" y="13" width="5" height="8" rx="2"/></svg>
-          <span id="helpabnt-audio-label">Ouvir apresentação</span>
-        </button>
+      <div class="about-title-row" style="display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:.75rem;margin-bottom:1rem;">
+        <h2 style="margin:0;"><span class="about-heading-blue">Sobre o</span> <strong class="about-brand">HELPABNTCCMN</strong></h2>
+        <div style="display:flex;align-items:center;">
+          <audio id="helpabnt-audio" preload="none">
+            <source src="audio_explicativo_HELPABNTCCMN.mp3" type="audio/mpeg">
+            Seu navegador não oferece suporte à reprodução de áudio.
+          </audio>
+          <button id="helpabnt-audio-toggle" type="button" aria-label="Ouvir apresentação do HELPABNTCCMN" aria-pressed="false" style="display:inline-flex;align-items:center;gap:.6rem;padding:.55rem .85rem;border:0;border-radius:999px;background:#d9c7f5;color:#4934a0;font:inherit;font-weight:600;cursor:pointer;">
+            <svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 14v-3a9 9 0 0 1 18 0v3"/><rect x="2" y="13" width="5" height="8" rx="2"/><rect x="17" y="13" width="5" height="8" rx="2"/></svg>
+            <span id="helpabnt-audio-label">Ouvir apresentação</span>
+          </button>
+        </div>
       </div>
+      <p>O HELPABNTCCMN é um serviço digital de autoatendimento da Biblioteca Central do CCMN/UFRJ, criado para facilitar o acesso a orientações sobre a elaboração e a normalização de trabalhos acadêmicos.</p>
+
       <script>
         (() => {
           const audio = document.getElementById('helpabnt-audio');
