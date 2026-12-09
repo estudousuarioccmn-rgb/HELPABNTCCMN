@@ -85,10 +85,48 @@
     <div class="narrow">
       <p class="eyebrow">CONHEÇA O PORTAL</p>
       <h2><span class="about-heading-blue">Sobre o</span> <strong class="about-brand">HELPABNTCCMN</strong></h2>
-      <audio controls preload="none" aria-label="Ouvir apresentação do HELPABNTCCMN" style="display:block;width:100%;max-width:420px;margin:1rem 0 1.25rem;">
-        <source src="audio_explicativo_HELPABNTCCMN.mp3" type="audio/mpeg">
-        Seu navegador não oferece suporte à reprodução de áudio.
-      </audio>
+      <div style="margin:1rem 0 1.25rem;">
+        <audio id="helpabnt-audio" preload="none">
+          <source src="audio_explicativo_HELPABNTCCMN.mp3" type="audio/mpeg">
+          Seu navegador não oferece suporte à reprodução de áudio.
+        </audio>
+        <button id="helpabnt-audio-toggle" type="button" aria-label="Ouvir apresentação do HELPABNTCCMN" aria-pressed="false" style="display:inline-flex;align-items:center;gap:.6rem;padding:.7rem 1rem;border:0;border-radius:999px;background:#075f70;color:#fff;font:inherit;font-weight:600;cursor:pointer;">
+          <svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 14v-3a9 9 0 0 1 18 0v3"/><rect x="2" y="13" width="5" height="8" rx="2"/><rect x="17" y="13" width="5" height="8" rx="2"/></svg>
+          <span id="helpabnt-audio-label">Ouvir apresentação</span>
+        </button>
+      </div>
+      <script>
+        (() => {
+          const audio = document.getElementById('helpabnt-audio');
+          const button = document.getElementById('helpabnt-audio-toggle');
+          const label = document.getElementById('helpabnt-audio-label');
+          if (!audio || !button || !label) return;
+          button.addEventListener('click', async () => {
+            if (audio.paused) {
+              try {
+                await audio.play();
+                label.textContent = 'Pausar apresentação';
+                button.setAttribute('aria-label', 'Pausar apresentação do HELPABNTCCMN');
+                button.setAttribute('aria-pressed', 'true');
+              } catch (error) {
+                label.textContent = 'Não foi possível reproduzir';
+              }
+            } else {
+              audio.pause();
+            }
+          });
+          audio.addEventListener('pause', () => {
+            label.textContent = 'Ouvir apresentação';
+            button.setAttribute('aria-label', 'Ouvir apresentação do HELPABNTCCMN');
+            button.setAttribute('aria-pressed', 'false');
+          });
+          audio.addEventListener('ended', () => {
+            label.textContent = 'Ouvir apresentação';
+            button.setAttribute('aria-label', 'Ouvir apresentação do HELPABNTCCMN');
+            button.setAttribute('aria-pressed', 'false');
+          });
+        })();
+      </script>
       <p><strong class="about-brand">O HELPABNTCCMN</strong> é um serviço digital de orientação da Biblioteca Central do CCMN/UFRJ. Foi desenvolvido para apoiar estudantes, pesquisadores e a comunidade acadêmica na elaboração e na normalização de trabalhos acadêmicos, facilitando o acesso a informações sobre apresentação de trabalhos, citações e referências por meio de infográficos e orientações práticas organizados por assunto.</p>
 
       <h3>Como utilizar</h3>
